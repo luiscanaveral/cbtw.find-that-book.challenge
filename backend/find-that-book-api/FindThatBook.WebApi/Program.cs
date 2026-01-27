@@ -33,6 +33,8 @@ builder.Services.AddScoped<IOpenLibraryService, OpenLibraryService>();
 builder.Services.AddScoped<IGeminiService, GeminiService>();
 builder.Services.AddScoped<IDeepSeekService, DeepSeekService>();
 builder.Services.AddScoped<IOpenIAService, OpenIAService>();
+builder.Services.AddSingleton<SmartComponents.LocalEmbeddings.LocalEmbedder>();
+builder.Services.AddScoped<IEmbeddingsService, EmbeddingsService>();
 
 
 // Register application services

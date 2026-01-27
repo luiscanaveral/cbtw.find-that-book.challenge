@@ -16,19 +16,20 @@ using FindThatBook.Utils;
 public class BookController : ControllerBase
 {
     private readonly ILogger<BookController> _logger;
-
     private readonly IOpenLibraryService _openLibraryService;
-
     private readonly IGeminiService _geminiService;
-
     private readonly IDeepSeekService _deepSeekService;
     private readonly IOpenIAService _openIAService;
+    //private readonly SmartComponents.LocalEmbeddings.LocalEmbedder _localEmbedder; // Moved to service
+    private readonly IEmbeddingsService _embeddingsService;
 
     public BookController(ILogger<BookController> logger,
         IOpenLibraryService openLibraryService,
         IGeminiService geminiService,
         IDeepSeekService deepSeekService,
-        IOpenIAService openIAService
+        IOpenIAService openIAService,
+        //SmartComponents.LocalEmbeddings.LocalEmbedder localEmbedder,
+        IEmbeddingsService embeddingsService
         )
     {
         _logger = logger;
@@ -36,6 +37,8 @@ public class BookController : ControllerBase
         _geminiService = geminiService;
         _deepSeekService = deepSeekService;
         _openIAService = openIAService;
+        //_localEmbedder = localEmbedder;
+        _embeddingsService = embeddingsService;
     }
 
 
@@ -72,6 +75,31 @@ public class BookController : ControllerBase
 
         return Ok(results);
         //return Ok(new BookSearchResponse());
+    }
+
+    /// <summary>
+    /// Search for books without AI, using local ranking logic
+    /// </summary>
+    /// <param name="request">The search request containing the query text</param>
+    /// <returns>A list of up to 5 book candidates ranked locally</returns>
+    [HttpPost("search_no_ia")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult<BookSearchResponse>> SearchNoIA([FromBody] BookSearchRequest request)
+    {
+        var cleanQueryWords = CleanQuery(request.Query);
+        var queryForSearch = string.Join(",", cleanQueryWords);
+        var queryForRanking = string.Join(" ", cleanQueryWords);
+
+        var docs = await _openLibraryService.SearchBooksAsync(queryForSearch);
+        var candidates = OpenLibraryAdapter.ToEnrichedCandidates(docs);
+
+        var results = _embeddingsService.RankCandidates(queryForRanking, candidates);
+
+        _logger.LogInformation($"No-IA search found {results.Count} results");
+
+        return Ok(results);
     }
 
     /*[HttpGet("results_rating_test")]
