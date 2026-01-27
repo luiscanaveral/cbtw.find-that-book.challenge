@@ -1,0 +1,27 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  GREETING: Hello, World!
+
+tasks:
+  default:
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true
+  embedding-server-test:
+    cmds:
+      - | 
+        curl -X POST http://localhost:8000/embed \
+          -H "Content-Type: application/json" \
+          -d '{"texts":["Hello world","Embeddings are cool"]}'
+  local-up:
+    cmds:
+      - docker compose up -d
+      - |
+        curl -X PUT http://localhost:6333/collections/openlibrary \
+          -H "Content-Type: application/json" \
+          -d '{
+            "vectors": { "size": 384, "distance": "Cosine" }
+          }'

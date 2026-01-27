@@ -1,0 +1,35 @@
+# OS
+.DS_Store
+
+# C# / .NET
+[Oo]bj/
+[Bb]in/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+*.sln.docstates
+*.nupkg
+*.snupkg
+**/bin/*
+**/obj/*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Editor
+#.vscode/
+.idea/
+
+# Docker
+qdrant_storage/
+
+#Mac
+.DS_Store

@@ -1,0 +1,20 @@
+@FindThatBook.WebApi_HostAddress = http://localhost:5114
+
+GET {{FindThatBook.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{FindThatBook.WebApi_HostAddress}}/api/book/health
+Accept: application/json
+
+###
+POST {{FindThatBook.WebApi_HostAddress}}/api/book/search
+content-type: application/json
+
+{
+    "query": "the hobbit"
+}
+
+
+###

@@ -1,0 +1,41 @@
+# Top-most EditorConfig file - do not look in higher directories
+root = true
+
+# All files
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# C# specific rules (Strict Style)
+[*.cs]
+#### CSharpier / Black-style Formatting ####
+# CSharpier reads these basic settings from .editorconfig
+max_line_length = 100
+
+#### Import Sorting (isort equivalent) ####
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+
+#### Strict Linting (Ruff equivalent) ####
+# Enforce 'var' usage only when type is apparent (like Python's dynamic feel)
+csharp_style_var_for_built_in_types = true:error
+csharp_style_var_when_type_is_apparent = true:error
+
+# Use 'Allman' braces (standard for C#)
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+
+# Naming Conventions (Strict)
+dotnet_naming_rule.private_members_with_underscore.symbols = private_fields
+dotnet_naming_rule.private_members_with_underscore.style = prefix_underscore
+dotnet_naming_rule.private_members_with_underscore.severity = error
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+dotnet_naming_style.prefix_underscore.capitalization = camel_case
+dotnet_naming_style.prefix_underscore.required_prefix = _
