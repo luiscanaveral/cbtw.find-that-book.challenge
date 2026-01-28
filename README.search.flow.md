@@ -16,7 +16,7 @@ sequenceDiagram
     participant OLAPI as OpenLibrary API
     participant AIAPI as AI API
 
-    Note over Client, Controller: Endpoint: POST /api/book/search
+    Note over Client, Controller: Endpoint: POST /api/book/search <br/> {query:""}
 
     Client->>Controller: Request (Query)
     activate Controller

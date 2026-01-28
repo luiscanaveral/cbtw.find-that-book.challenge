@@ -1,5 +1,6 @@
-using FindThatBook.Services;
 using DotNetEnv;
+
+using FindThatBook.Services;
 
 
 // Load .env file
@@ -30,9 +31,21 @@ builder.Services.AddHttpClient<IGeminiService, GeminiService>();
 builder.Services.AddHttpClient<IDeepSeekService, DeepSeekService>();
 
 builder.Services.AddScoped<IOpenLibraryService, OpenLibraryService>();
+
+// Register AI Services as IAiSearchService
+builder.Services.AddScoped<IAiSearchService, GeminiService>();
+builder.Services.AddScoped<IAiSearchService, DeepSeekService>();
+builder.Services.AddScoped<IAiSearchService, OpenIAService>();
+
+// Also keep original interfaces if needed for backward compatibility or specific injection
 builder.Services.AddScoped<IGeminiService, GeminiService>();
 builder.Services.AddScoped<IDeepSeekService, DeepSeekService>();
 builder.Services.AddScoped<IOpenIAService, OpenIAService>();
+
+builder.Services.AddScoped<IAiSearchOrchestrator, AiSearchOrchestrator>();
+
+builder.Services.AddSingleton<SmartComponents.LocalEmbeddings.LocalEmbedder>();
+builder.Services.AddScoped<IEmbeddingsService, EmbeddingsService>();
 
 
 // Register application services
@@ -60,7 +73,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.UseCors("AllowAll");
 app.UseAuthorization();
 app.MapControllers();
