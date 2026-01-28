@@ -4,7 +4,7 @@
 
 The `POST /api/book/search` endpoint orchestrates a search process involving:
 1.  **OpenLibrary**: To find initial book candidates based on the user's query.
-2.  **OpenAI**: To re-rank and filter these candidates based on relevance to the natural language query.
+2.  **LLM**: To re-rank and filter these candidates based on relevance to the natural language query.
 
 ### Happy path flow
 

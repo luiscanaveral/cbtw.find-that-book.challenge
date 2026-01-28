@@ -1,4 +1,5 @@
 using System.Text;
+using SharpToken;
 
 using FindThatBook.Models;
 
@@ -9,7 +10,7 @@ namespace FindThatBook.Utils;
 public class PromptBuilder
 {
 
-private static readonly GptEncoding Encoding =
+    private static readonly GptEncoding _encoding =
         GptEncoding.GetEncoding("cl100k_base");
     public static string Build(string originalQuery, List<EnrichedCandidate> candidates)
     {
@@ -67,7 +68,8 @@ private static readonly GptEncoding Encoding =
         sb.AppendLine("}");
 
         var promptString =  sb.ToString();
-        var tokenCount = Encoding.GetTokenCount(promptString);
+
+        var tokenCount = _encoding.Encode(promptString).Count;
         Console.WriteLine($"Token count: {tokenCount}");
         return promptString;
     }
