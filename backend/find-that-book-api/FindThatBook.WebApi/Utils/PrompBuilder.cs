@@ -8,6 +8,9 @@ namespace FindThatBook.Utils;
 
 public class PromptBuilder
 {
+
+private static readonly GptEncoding Encoding =
+        GptEncoding.GetEncoding("cl100k_base");
     public static string Build(string originalQuery, List<EnrichedCandidate> candidates)
     {
         var sb = new StringBuilder();
@@ -63,6 +66,9 @@ public class PromptBuilder
         sb.AppendLine("  ]");
         sb.AppendLine("}");
 
-        return sb.ToString();
+        var promptString =  sb.ToString();
+        var tokenCount = Encoding.GetTokenCount(promptString);
+        Console.WriteLine($"Token count: {tokenCount}");
+        return promptString;
     }
 }
