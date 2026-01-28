@@ -17,27 +17,18 @@ public class BookController : ControllerBase
 {
     private readonly ILogger<BookController> _logger;
     private readonly IOpenLibraryService _openLibraryService;
-    private readonly IGeminiService _geminiService;
-    private readonly IDeepSeekService _deepSeekService;
-    private readonly IOpenIAService _openIAService;
-    //private readonly SmartComponents.LocalEmbeddings.LocalEmbedder _localEmbedder; // Moved to service
+    private readonly IAiSearchOrchestrator _aiSearchOrchestrator;
     private readonly IEmbeddingsService _embeddingsService;
 
     public BookController(ILogger<BookController> logger,
         IOpenLibraryService openLibraryService,
-        IGeminiService geminiService,
-        IDeepSeekService deepSeekService,
-        IOpenIAService openIAService,
-        //SmartComponents.LocalEmbeddings.LocalEmbedder localEmbedder,
+        IAiSearchOrchestrator aiSearchOrchestrator,
         IEmbeddingsService embeddingsService
         )
     {
         _logger = logger;
         _openLibraryService = openLibraryService;
-        _geminiService = geminiService;
-        _deepSeekService = deepSeekService;
-        _openIAService = openIAService;
-        //_localEmbedder = localEmbedder;
+        _aiSearchOrchestrator = aiSearchOrchestrator;
         _embeddingsService = embeddingsService;
     }
 
@@ -53,9 +44,10 @@ public class BookController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<BookSearchResponse>> Search([FromBody] BookSearchRequest request)
     {
+        var cleanQueryWords = CleanQuery(request.Query);
+        var query = string.Join(", ", cleanQueryWords);
+        var queryForRanking = string.Join(" ", cleanQueryWords);
 
-
-        var query = string.Join(", ", CleanQuery(request.Query));
         var docs = await _openLibraryService.SearchBooksAsync(query);
 
         var candidates = OpenLibraryAdapter.ToEnrichedCandidates(docs);
@@ -63,18 +55,23 @@ public class BookController : ControllerBase
         var prompt = PromptBuilder.Build(query, candidates);
 
         Console.WriteLine(prompt);
+        List<BookCandidate> results;
 
+        try
+        {
+            var iaRankingResult = await _aiSearchOrchestrator.Rank(prompt);
+            results = IAResponseAdapter.MapRankingsToResults(iaRankingResult, candidates);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "All AI services failed. Falling back to local embeddings.");
+            results = _embeddingsService.RankCandidates(queryForRanking, candidates);
+        }
 
-        //var ia_results = await _geminiService.AskRankCandidates(prompt);
-        //await _deepSeekService.AskRankCandidates(prompt);
-        var iaRankingResult = await _openIAService.AskRankCandidates(prompt);
-
-        var results = IAResponseAdapter.MapRankingsToResults(iaRankingResult, candidates);
         _logger.LogInformation($"After ranking results, we filter {results.Count}/{docs.Count()}");
 
 
         return Ok(results);
-        //return Ok(new BookSearchResponse());
     }
 
     /// <summary>

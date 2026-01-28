@@ -46,12 +46,12 @@ public class EmbeddingsService : IEmbeddingsService
             var normalizedTitle = NormalizeString(candidate.Title);
             var normalizedAuthor = NormalizeString(candidate.PrimaryAuthor);
 
-            bool titleExactMatch = normalizedTitle.Equals(normalizedQuery, StringComparison.OrdinalIgnoreCase);
-            bool authorMatch = normalizedAuthor.Contains(normalizedQuery, StringComparison.OrdinalIgnoreCase) ||
+            var titleExactMatch = normalizedTitle.Equals(normalizedQuery, StringComparison.OrdinalIgnoreCase);
+            var authorMatch = normalizedAuthor.Contains(normalizedQuery, StringComparison.OrdinalIgnoreCase) ||
                                normalizedQuery.Contains(normalizedAuthor, StringComparison.OrdinalIgnoreCase); // naive author check
 
             // Check contributors
-            bool contributorMatch = candidate.Contributors.Any(c => NormalizeString(c).Contains(normalizedQuery, StringComparison.OrdinalIgnoreCase));
+            var contributorMatch = candidate.Contributors.Any(c => NormalizeString(c).Contains(normalizedQuery, StringComparison.OrdinalIgnoreCase));
 
             // Ranking Logic
             if (titleExactMatch && authorMatch)
@@ -105,10 +105,10 @@ public class EmbeddingsService : IEmbeddingsService
     private float CosineSimilarity(ReadOnlySpan<float> vecA, ReadOnlySpan<float> vecB)
     {
         var len = Math.Min(vecA.Length, vecB.Length);
-        float dot = 0f;
-        float magA = 0f;
-        float magB = 0f;
-        for (int i = 0; i < len; i++)
+        var dot = 0f;
+        var magA = 0f;
+        var magB = 0f;
+        for (var i = 0; i < len; i++)
         {
             dot += vecA[i] * vecB[i];
             magA += vecA[i] * vecA[i];

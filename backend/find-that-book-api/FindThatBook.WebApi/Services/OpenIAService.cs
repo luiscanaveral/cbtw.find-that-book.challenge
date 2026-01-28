@@ -17,8 +17,9 @@ public interface IOpenIAService
     Task<AiRankingResponse> AskRankCandidates(string prompt);
 }
 
-public class OpenIAService : IOpenIAService
+public class OpenIAService : IOpenIAService, IAiSearchService
 {
+    public string ServiceName => "OpenIAService";
 
     private readonly ILogger<OpenIAService> _logger;
     private readonly ChatClient _chat;
