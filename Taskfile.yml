@@ -2,14 +2,32 @@
 
 version: '3'
 
+includes:
+  test:
+    taskfile: backend/find-that-book-api/FindThatBook.Tests/Taskfile.yml
+    dir: ./backend/find-that-book-api/FindThatBook.WebApi/
+  webapi:
+    taskfile: backend/find-that-book-api/FindThatBook.WebApi/Taskfile.yml
+    dir: ./backend/find-that-book-api/FindThatBook.WebApi/
+  solution:
+    taskfile: backend/find-that-book-api/Taskfile.yml
+    dir: ./backend/find-that-book-api/
+
+
 vars:
   GREETING: Hello, World!
 
 tasks:
   default:
     cmds:
-      - echo "{{.GREETING}}"
+      - task --list-all
     silent: true
+  run:
+    cmds:
+      - task test:unit-test
+      - task webapi:run
+
+    
   embedding-server-test:
     cmds:
       - | 
