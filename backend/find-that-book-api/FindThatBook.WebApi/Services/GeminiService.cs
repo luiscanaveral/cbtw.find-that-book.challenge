@@ -12,8 +12,9 @@ public interface IGeminiService
     Task<AiRankingResponse> AskRankCandidates(string prompt);
 }
 
-public class GeminiService : IGeminiService
+public class GeminiService : IGeminiService, IAiSearchService
 {
+    public string ServiceName => "GeminiService";
     private readonly ILogger<GeminiService> _logger;
     private readonly HttpClient _httpClient;
     private readonly string _apiKey;
