@@ -1,0 +1,283 @@
+{
+	"info": {
+		"_postman_id": "66996fdc-b9c2-40b5-b003-b38ca7c73a8c",
+		"name": "Find That Book API",
+		"description": "Test collection for the Find That Book API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "19858748",
+		"_collection_link": "https://blue-desert-607399.postman.co/workspace/Challenges~480c82d1-3e77-4d31-bb1b-b5ba81f2b3be/collection/19858748-66996fdc-b9c2-40b5-b003-b38ca7c73a8c?action=share&source=collection_link&creator=19858748"
+	},
+	"item": [
+		{
+			"name": "With IA",
+			"item": [
+				{
+					"name": "1. Simple Title Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"the hobbit\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search"
+					},
+					"response": []
+				},
+				{
+					"name": "2. Author Only Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"tolkien\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search"
+					},
+					"response": []
+				},
+				{
+					"name": "3. Messy Complex Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"tolkien hobbit illustrated deluxe 1937\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search"
+					},
+					"response": []
+				},
+				{
+					"name": "4. Partial Author Name",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"mark huckleberry\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search"
+					},
+					"response": []
+				},
+				{
+					"name": "5. Title + Extra Noise",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"tale of two cities dickens\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search"
+					},
+					"response": []
+				},
+				{
+					"name": "6. Ambiguous Title",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"twilight\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search"
+					},
+					"response": []
+				},
+				{
+					"name": "7. With Publication Year",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"1984 george orwell\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "WITHOUT IA",
+			"item": [
+				{
+					"name": "1. Simple Title Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"the hobbit\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search_no_ia"
+					},
+					"response": []
+				},
+				{
+					"name": "2. Author Only Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"tolkien\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search_no_ia"
+					},
+					"response": []
+				},
+				{
+					"name": "3. Messy Complex Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"tolkien hobbit illustrated deluxe 1937\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search_no_ia"
+					},
+					"response": []
+				},
+				{
+					"name": "4. Partial Author Name",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"mark huckleberry\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search_no_ia"
+					},
+					"response": []
+				},
+				{
+					"name": "5. Title + Extra Noise",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"tale of two cities dickens\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search_no_ia"
+					},
+					"response": []
+				},
+				{
+					"name": "6. Ambiguous Title",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"twilight\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search_no_ia"
+					},
+					"response": []
+				},
+				{
+					"name": "7. With Publication Year",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"1984 george orwell\"\n}"
+						},
+						"url": "{{BaseURL}}/api/book/search_no_ia"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "8. Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "{{BaseURL}}/api/book/health"
+			},
+			"response": []
+		}
+	]
+}
