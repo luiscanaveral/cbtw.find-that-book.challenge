@@ -10,7 +10,7 @@ public class OpenLibraryAdapter
         {
             WorkId = doc.Key ?? "",
             Title = doc.Title ?? "Unknown",
-            TitleVariants = new List<string> { doc.Title ?? "Unknown" },
+            TitleVariants = new List<string> { doc.SubTitle ?? "" },
             FirstPublishYear = doc.FirstPublishYear,
             Contributors = doc.AuthorsNames?.ToList() ?? new List<string>(),
             PrimaryAuthor = doc.AuthorsNames?.First() ?? "",

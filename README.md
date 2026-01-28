@@ -93,9 +93,23 @@ Designed for speed and reliability without external API costs.
     *   General Semantic Match
 
 ### Design Decisions
-*   **Orchestrator Pattern**: Used to manage the complexity of selecting and falling back between multiple AI providers without coupling logic to the controller.
-*   **Adapter Pattern**: logic like `OpenLibraryAdapter` segregates external data structures from internal domain models.
-*   **Local Embeddings**: Chose `SmartComponents.LocalEmbeddings` to allow for "offline" semantic search without needing a heavy python sidecar for every request, keeping the .NET footprint light but smart.
+* **Orchestrator Pattern**: Used to manage the complexity of selecting and falling back between multiple AI providers without coupling logic to the controller.
+
+* **Adapter Pattern**: logic like `OpenLibraryAdapter` segregates external data structures from internal domain models.
+
+* **Local Embeddings**: Chose `SmartComponents.LocalEmbeddings` to allow for "offline" semantic search without needing a heavy python sidecar for every request, keeping the .NET footprint light but smart. Documentation https://github.com/dotnet-smartcomponents/smartcomponents/blob/main/docs/local-embeddings.md
+
+  ```c#
+  var candidates = LocalEmbedder.EmbedRange(["Soccer", "Tennis", "Swimming", "Horse riding", "Golf", "Gymnastics"]);
+  var closest = LocalEmbedder.FindClosest(
+      embedder.Embed("ball game"), 
+      candidates, 
+      maxResults: 3);
+  
+  Console.WriteLine(string.Join(", ", closest)); // Output: Soccer, Golf, Tennis
+  ```
+
+  
 
 ## 🧪 Testing Strategy
 The project uses **xUnit** and **Moq** for unit testing.
@@ -112,6 +126,13 @@ task integration-tests:run
 ```
 
 ## 🔮 Future Improvements
+* **Code Organization:** currently the structure try to mantain the code within his porpouse but for matter of time, it requires refactoring
+
+  *   move models and adapters classes to `Domain`project 
+  *   Services might be in `Infrastructure`project
+
+* **Static Analyzers:** install `Stylecop`, `Rosen` or some other tools to detect errors before to deploy
+
 * **Caching**: Implement Redis to cache OpenLibrary results and AI rankings to reduce API costs and latency.
 
 * **Hybrid Search**: Combine the Local Embedding score with the AI score for a weighted hybrid ranking.

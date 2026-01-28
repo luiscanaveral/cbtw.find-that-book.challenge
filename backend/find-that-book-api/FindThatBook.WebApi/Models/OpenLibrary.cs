@@ -11,6 +11,8 @@ public class OpenLibrarySearchResponse
 public class OpenLibraryDoc
 {
     public string? Title { get; set; }
+    [JsonProperty("subtitle")]
+    public string? SubTitle { get; set; }
     [JsonProperty("author_name")]
     public List<string>? AuthorsNames { get; set; }
 

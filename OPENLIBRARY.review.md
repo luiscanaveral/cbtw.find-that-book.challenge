@@ -57,3 +57,25 @@ erDiagram
         string code
     }
 ```
+
+## Assumtiops
+
+  - **first author** in the list is the **primary author** and others are **contributors**
+
+  - we dont need to enich the json for endpoint `search`with other calls because we can filter/ask for more in
+
+    ```
+    curl https://openlibrary.org/search.json?q=hobbit&fields=key,title,subtitle,author_name,author_key,first_publish_year,publisher,cover_i
+    ```
+
+    
+
+  - `publisher` field has many values for some json docs, so I skipped because will increase the token creation and the cost of each prompt
+
+
+
+## Resources
+
+- developer doc https://openlibrary.org/dev/docs/api/search
+- field descriptions in https://github.com/internetarchive/openlibrary/blob/b4afa14b0981ae1785c26c71908af99b879fa975/openlibrary/plugins/worksearch/schemes/works.py#L38-L91
+- https://openlibrary.org/dev/docs/api/search

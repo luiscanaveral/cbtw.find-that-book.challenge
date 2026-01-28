@@ -19,6 +19,7 @@ namespace FindThatBook.Tests.Adapters
             {
                 Key = "/works/OL123W",
                 Title = "Test Book",
+                SubTitle = "subtitle",
                 AuthorsNames = ["Author One", "Author Two"],
                 FirstPublishYear = 2023,
                 CoverImageId = 12345
@@ -31,7 +32,7 @@ namespace FindThatBook.Tests.Adapters
             Assert.Equal("/works/OL123W", result.WorkId);
             Assert.Equal("Test Book", result.Title);
             Assert.Single(result.TitleVariants);
-            Assert.Contains("Test Book", result.TitleVariants);
+            Assert.Contains("subtitle", result.TitleVariants);
             Assert.Equal(2023, result.FirstPublishYear);
             Assert.Equal(2, result.Contributors.Count);
             Assert.Equal("Author One", result.PrimaryAuthor);
@@ -46,6 +47,7 @@ namespace FindThatBook.Tests.Adapters
             {
                 Key = null,
                 Title = null,
+                SubTitle ="Unknown",
                 AuthorsNames = null,
                 FirstPublishYear = 0,
                 CoverImageId = 0

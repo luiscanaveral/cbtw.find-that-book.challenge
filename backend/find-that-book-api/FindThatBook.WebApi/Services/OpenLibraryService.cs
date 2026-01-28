@@ -35,7 +35,7 @@ public class OpenLibraryService : IOpenLibraryService
     public async Task<List<OpenLibraryDoc>> SearchBooksAsync(string query, int limit = 10)
     {
         var encodedQuery = Uri.EscapeDataString(query);
-        var searchResponse = await _api.Get<OpenLibrarySearchResponse>($"/search.json?q={encodedQuery}&limit={limit}");
+        var searchResponse = await _api.Get<OpenLibrarySearchResponse>($"/search.json?q={encodedQuery}&limit={limit}&fields=key,title,subtitle,author_name,author_key,first_publish_year,publisher,cover_i");
         _logger.LogInformation("Found {Count} results from Open Library", searchResponse.NumFound);
         return searchResponse?.Docs ?? new List<OpenLibraryDoc>();
     }

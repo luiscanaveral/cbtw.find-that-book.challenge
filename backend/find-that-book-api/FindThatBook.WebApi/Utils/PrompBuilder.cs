@@ -26,7 +26,7 @@ public class PromptBuilder
             var c = candidates[i];
             sb.AppendLine($"CANDIDATE {i + 1}:");
             sb.AppendLine($"  Work ID: {c.WorkId}");
-            sb.AppendLine($"  Title: {c.Title}");
+            sb.AppendLine($"  Title: {c.Title} {string.Join(" ", c.TitleVariants)}");
             sb.AppendLine($"  Primary Author: {c.PrimaryAuthor}");
 
             if (c.Contributors.Any())
