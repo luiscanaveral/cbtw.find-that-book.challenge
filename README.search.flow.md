@@ -17,7 +17,7 @@ sequenceDiagram
     participant AIService as OpenIAService
     participant AIAPI as OpenAI API
 
-    Note over Client, Controller: Endpoint: POST /api/book/search
+    Note over Client, Controller: Endpoint: POST /api/book/search <br/> {query:""}
 
     Client->>Controller: Request (Query)
     activate Controller
