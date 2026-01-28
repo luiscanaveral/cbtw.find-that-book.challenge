@@ -39,7 +39,7 @@ public class BookController : ControllerBase
     /// <param name="request">The search request containing the query text</param>
     /// <returns>A list of up to 5 book candidates ranked by AI with explanations</returns>
     [HttpPost("search")]
-    //[ProducesResponseType(typeof(List<BookCandidate>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<BookSearchResponse>> Search([FromBody] BookSearchRequest request)
@@ -99,11 +99,6 @@ public class BookController : ControllerBase
         return Ok(results);
     }
 
-    /*[HttpGet("results_rating_test")]
-    public IActionResult ResultsRatingTest()
-    {
-        
-    }*/
 
     /// <summary>
     /// Health check endpoint

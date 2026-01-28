@@ -19,25 +19,23 @@ namespace FindThatBook.Tests.Controllers
     {
         private readonly Mock<ILogger<BookController>> _mockLogger;
         private readonly Mock<IOpenLibraryService> _mockOpenLibraryService;
-        private readonly Mock<IGeminiService> _mockGeminiService;
-        private readonly Mock<IDeepSeekService> _mockDeepSeekService;
-        private readonly Mock<IOpenIAService> _mockOpenIAService;
+        private readonly Mock<IAiSearchOrchestrator> _mockIAiSearchOrchestrator;
+        private readonly Mock<IEmbeddingsService> _mockIEmbeddingsService;
         private readonly BookController _controller;
 
         public BookControllerTests()
         {
             _mockLogger = new Mock<ILogger<BookController>>();
             _mockOpenLibraryService = new Mock<IOpenLibraryService>();
-            _mockGeminiService = new Mock<IGeminiService>();
-            _mockDeepSeekService = new Mock<IDeepSeekService>();
-            _mockOpenIAService = new Mock<IOpenIAService>();
+
+            _mockIAiSearchOrchestrator = new Mock<IAiSearchOrchestrator>();
+            _mockIEmbeddingsService = new Mock<IEmbeddingsService>();
 
             _controller = new BookController(
                 _mockLogger.Object,
                 _mockOpenLibraryService.Object,
-                _mockGeminiService.Object,
-                _mockDeepSeekService.Object,
-                _mockOpenIAService.Object
+                _mockIAiSearchOrchestrator.Object,
+                _mockIEmbeddingsService.Object
             );
         }
 
@@ -75,8 +73,8 @@ namespace FindThatBook.Tests.Controllers
                 }
             };
 
-            _mockOpenIAService
-                .Setup(s => s.AskRankCandidates(It.IsAny<string>()))
+            _mockIAiSearchOrchestrator
+                .Setup(s => s.Rank(It.IsAny<string>()))
                 .ReturnsAsync(aiRankingResponse);
 
             // Act
@@ -101,8 +99,8 @@ namespace FindThatBook.Tests.Controllers
                 .ReturnsAsync(new List<OpenLibraryDoc>());
 
             var aiRankingResponse = new AiRankingResponse { Rankings = new List<RankedBook>() };
-            _mockOpenIAService
-                 .Setup(s => s.AskRankCandidates(It.IsAny<string>()))
+            _mockIAiSearchOrchestrator
+                 .Setup(s => s.Rank(It.IsAny<string>()))
                  .ReturnsAsync(aiRankingResponse);
 
             // Act

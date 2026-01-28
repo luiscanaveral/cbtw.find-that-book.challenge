@@ -3,15 +3,18 @@
 version: '3'
 
 includes:
-  test:
+  unit-tests:
     taskfile: backend/find-that-book-api/FindThatBook.Tests/Taskfile.yml
-    dir: ./backend/find-that-book-api/FindThatBook.WebApi/
+    dir: ./backend/find-that-book-api/FindThatBook.Tests/
   webapi:
     taskfile: backend/find-that-book-api/FindThatBook.WebApi/Taskfile.yml
     dir: ./backend/find-that-book-api/FindThatBook.WebApi/
   solution:
     taskfile: backend/find-that-book-api/Taskfile.yml
     dir: ./backend/find-that-book-api/
+  integration-tests:
+    taskfile: testing/Taskfile.yml
+    dir: ./testing/
 
 
 vars:
@@ -19,10 +22,12 @@ vars:
 
 tasks:
   default:
+    desc: list all available task
     cmds:
       - task --list-all
     silent: true
   run:
+    desc: runs web api
     cmds:
       - task test:unit-test
       - task webapi:run

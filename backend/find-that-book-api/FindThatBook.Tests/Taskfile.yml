@@ -6,6 +6,9 @@ vars:
   GREETING: Hello, World!
 
 tasks:
-  unit-test:
+  run:
+    desc: run backend unit tests
     cmds:
+      - dotnet restore
+      - echo "runing"
       - dotnet test

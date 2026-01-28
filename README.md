@@ -1,4 +1,4 @@
-# Find That Book - AI Powered Search
+# Find That Book - Semantic Search with RAG Approach
 
 A .NET 8 Web API that performs intelligent book searches by combining OpenLibrary's vast catalog with advanced AI ranking (RAG) and local semantic analysis.
 
@@ -15,13 +15,18 @@ This project implements a smart search engine that doesn't just match keywords b
 
 ## 🛠️ Technology Stack
 *   **Core**: .NET 8, ASP.NET Core Web API
-*   **Database**: Qdrant (Vector Database)
+* **Database**: ~~Qdrant (Vector Database)~~
+
+  > i tried a **CAG (Cached Augmented Generation)** approach at first glance but the vector database population requires more ~24 hours with a sample of **10%** and **10** threads working in paralel
 *   **AI/ML**: 
+    
     *   Google Gemini / DeepSeek / OpenAI (LLMs)
     *   SmartComponents.LocalEmbeddings (Local embedding generation)
-    *   Python (Embedding Server microservice)
+    * Python (Embedding Server microservice)
+    
+      > for local embedings generation test, there isn't a `SentenceTransformer`official release for c#
 *   **DevOps**: Docker, Docker Compose
-*   **Testing**: xUnit, Moq
+*   **Testing**: xUnit, Moq, Playwright, Postman
 *   **Task Runner**: Taskfile
 
 ## ⚡ Setup & Running
@@ -72,7 +77,12 @@ dotnet run
 4.  **Rank (AI)**: The LLM evaluates candidates and assigns a relevance score + explanation.
 5.  **Fallback**: If the primary AI fails -> try Secondary AIs -> try Local Embeddings.
 
+[detailed flow here](./README.search.flow.md)
+
+
+
 ### Non-AI Search Flow (`/api/book/search_no_ia`)
+
 Designed for speed and reliability without external API costs.
 1.  **Retrieve**: Fetches candidates from OpenLibrary.
 2.  **Rank (Local)**: Uses `EmbeddingsService` with a 5-tier logic:
@@ -91,14 +101,23 @@ Designed for speed and reliability without external API costs.
 The project uses **xUnit** and **Moq** for unit testing.
 *   **Controller Tests**: specific attention to `BookController` to ensure endpoints return correct HTTP states and data structures.
 *   **Service Mocking**: External dependencies (OpenLibrary, AI Services) are mocked to test business logic in isolation.
+*   **Integration tests:** after you deploy on any environment, you will able to run cases manually(postman) or automatically with `Playwright`
 
 run tests via:
 ```bash
-task test:unit-test
+# Unit Tests
+task unit-tests:run
+# Automated Integration Tests
+task integration-tests:run
 ```
 
 ## 🔮 Future Improvements
-*   **Caching**: Implement Redis to cache OpenLibrary results and AI rankings to reduce API costs and latency.
-*   **Hybrid Search**: Combine the Local Embedding score with the AI score for a weighted hybrid ranking.
-*   **User Personalization**: Rank books based on user's past search history.
-*   **Expanded Test Coverage**: Add integration tests with Testcontainers to verify the full flow including Qdrant.
+* **Caching**: Implement Redis to cache OpenLibrary results and AI rankings to reduce API costs and latency.
+
+* **Hybrid Search**: Combine the Local Embedding score with the AI score for a weighted hybrid ranking.
+
+* **User Personalization**: Rank books based on user's past search history.
+
+* **Next Word Suggestion:** write `Markov chains` implementation based on tiltes and authors who reduced messy querys
+
+  
