@@ -33,3 +33,8 @@ qdrant_storage/
 
 #Mac
 .DS_Store
+
+
+node_modules/
+
+es_data/

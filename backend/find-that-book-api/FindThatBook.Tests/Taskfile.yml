@@ -1,0 +1,14 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  GREETING: Hello, World!
+
+tasks:
+  run:
+    desc: run backend unit tests
+    cmds:
+      - dotnet restore
+      - echo "runing"
+      - dotnet test

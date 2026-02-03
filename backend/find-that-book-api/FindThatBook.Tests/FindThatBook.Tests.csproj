@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\FindThatBook.Domain\FindThatBook.Domain.csproj" />
     <ProjectReference Include="..\FindThatBook.WebApi\FindThatBook.WebApi.csproj" />
+    <ProjectReference Include="..\FindThatBook.Ingestion\FindThatBook.Ingestion.csproj" />
   </ItemGroup>
 
 </Project>

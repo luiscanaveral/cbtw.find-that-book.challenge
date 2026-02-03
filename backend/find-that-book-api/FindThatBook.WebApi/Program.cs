@@ -36,16 +36,24 @@ builder.Services.AddScoped<IOpenLibraryService, OpenLibraryService>();
 builder.Services.AddScoped<IAiSearchService, GeminiService>();
 builder.Services.AddScoped<IAiSearchService, DeepSeekService>();
 builder.Services.AddScoped<IAiSearchService, OpenIAService>();
+builder.Services.AddScoped<IAiSearchService, OllamaService>();
 
 // Also keep original interfaces if needed for backward compatibility or specific injection
 builder.Services.AddScoped<IGeminiService, GeminiService>();
 builder.Services.AddScoped<IDeepSeekService, DeepSeekService>();
 builder.Services.AddScoped<IOpenIAService, OpenIAService>();
+builder.Services.AddScoped<IOllamaService, OllamaService>();
 
 builder.Services.AddScoped<IAiSearchOrchestrator, AiSearchOrchestrator>();
 
 builder.Services.AddSingleton<SmartComponents.LocalEmbeddings.LocalEmbedder>();
 builder.Services.AddScoped<IEmbeddingsService, EmbeddingsService>();
+builder.Services.AddSingleton<IMarkovChainService, MarkovChainService>();
+
+var settings = new Nest.ConnectionSettings(new Uri("http://localhost:9200"))
+    .DefaultIndex("books_authors_autocomplete_0.0.0");
+var client = new Nest.ElasticClient(settings);
+builder.Services.AddSingleton<Nest.IElasticClient>(client);
 
 
 // Register application services

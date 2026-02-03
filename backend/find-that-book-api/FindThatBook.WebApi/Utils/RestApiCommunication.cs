@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 public class RestApiCommunication
 {
     private readonly HttpClient _httpClient;
-    public RestApiCommunication(string baseAddress = null)
+    public RestApiCommunication(string baseAddress)
     {
         _httpClient = new HttpClient();
         if (!string.IsNullOrEmpty(baseAddress))
@@ -28,7 +28,8 @@ public class RestApiCommunication
         response.EnsureSuccessStatusCode(); // Throws an exception for 4xx or 5xx responses
 
         var responseBody = await response.Content.ReadAsStringAsync();
-        return JsonConvert.DeserializeObject<T>(responseBody);
+        var result = JsonConvert.DeserializeObject<T>(responseBody);
+        return result ?? throw new InvalidOperationException("API returned null or invalid JSON.");
     }
 
     // Generic POST method to send data and receive a deserialized response
@@ -41,7 +42,8 @@ public class RestApiCommunication
         response.EnsureSuccessStatusCode();
 
         var responseBody = await response.Content.ReadAsStringAsync();
-        return JsonConvert.DeserializeObject<TResponse>(responseBody);
+        var result =  JsonConvert.DeserializeObject<TResponse>(responseBody);
+        return result ?? throw new InvalidOperationException("API returned null or invalid JSON.");
     }
 
     // Example of a simpler POST method if you don't need a specific return type

@@ -12,8 +12,8 @@ tasks:
     silent: true
   code-quality:setup:
     cmds:
-      - dotnet tool install -g csharpier
-      - dotnet tool install -g dotnet-format
+      - dotnet add package StyleCop.Analyzers
+      - dotnet tool install dotnet-format
   code-quality:verify:
     cmds:
       - dotnet csharpier --check .

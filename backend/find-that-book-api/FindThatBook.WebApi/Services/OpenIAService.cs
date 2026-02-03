@@ -48,6 +48,7 @@ public class OpenIAService : IOpenIAService, IAiSearchService
             _logger.LogWarning("Empty response from Gemini");
             return new AiRankingResponse();
         }
-        return JsonConvert.DeserializeObject<AiRankingResponse>(responseContent);
+        var result = JsonConvert.DeserializeObject<AiRankingResponse>(responseContent);
+        return result ?? throw new InvalidOperationException("AskRankCandidates returned null or invalid JSON.");
     }
 }

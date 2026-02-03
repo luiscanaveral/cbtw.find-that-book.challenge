@@ -3,6 +3,8 @@
 using FindThatBook.Adapters;
 using FindThatBook.Models;
 using FindThatBook.Services;
+using System.IO.Compression;
+using System.Text.Json;
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,17 +21,20 @@ public class BookController : ControllerBase
     private readonly IOpenLibraryService _openLibraryService;
     private readonly IAiSearchOrchestrator _aiSearchOrchestrator;
     private readonly IEmbeddingsService _embeddingsService;
+    private readonly IMarkovChainService _markovChainService;
 
     public BookController(ILogger<BookController> logger,
         IOpenLibraryService openLibraryService,
         IAiSearchOrchestrator aiSearchOrchestrator,
-        IEmbeddingsService embeddingsService
+        IEmbeddingsService embeddingsService,
+        IMarkovChainService markovChainService
         )
     {
         _logger = logger;
         _openLibraryService = openLibraryService;
         _aiSearchOrchestrator = aiSearchOrchestrator;
         _embeddingsService = embeddingsService;
+        _markovChainService = markovChainService;
     }
 
 
@@ -39,7 +44,7 @@ public class BookController : ControllerBase
     /// <param name="request">The search request containing the query text</param>
     /// <returns>A list of up to 5 book candidates ranked by AI with explanations</returns>
     [HttpPost("search")]
-    //[ProducesResponseType(typeof(List<BookCandidate>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<BookSearchResponse>> Search([FromBody] BookSearchRequest request)
@@ -99,11 +104,24 @@ public class BookController : ControllerBase
         return Ok(results);
     }
 
-    /*[HttpGet("results_rating_test")]
-    public IActionResult ResultsRatingTest()
+    /// <summary>
+    /// Predict the next word using Markov chains
+    /// </summary>
+    /// <param name="word">The word to predict from</param>
+    /// <returns>The predicted next word</returns>
+    [HttpGet("prediction")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<ActionResult<List<string>>> GetNextWord([FromQuery] string word)
     {
-        
-    }*/
+        var nextWords = await _markovChainService.GetNextWordAsync(word);
+        if (nextWords == null || !nextWords.Any())
+        {
+            return NoContent();
+        }
+        return Ok(nextWords);
+    }
+
 
     /// <summary>
     /// Health check endpoint
