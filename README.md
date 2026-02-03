@@ -8,7 +8,7 @@ This project implements a smart search engine that doesn't just match keywords b
 
 ### Key Features
 *   **AI-Powered Ranking**: Utilizes RAG (Retrieval Augmented Generation) to meticulously rank and explain book matches.
-*   **Multi-Provider AI Support**: Seamlessly switches between Gemini, DeepSeek, and OpenAI.
+*   **Multi-Provider AI Support**: Seamlessly switches between Gemini, DeepSeek, OpenAI, and Ollama.
 *   **Resilient Fallback System**: Automatically degrades to other AI providers or a local embedding model if the primary service fails.
 *   **Non-AI "Eco" Mode**: Dedicated endpoint for searches using purely local algorithms (Regex + Embeddings) for speed and zero cost.
 *   **Containerized Architecture**: Fully integrated with Docker for both the API and the Qdrant vector database.
@@ -20,7 +20,7 @@ This project implements a smart search engine that doesn't just match keywords b
   > i tried a **CAG (Cached Augmented Generation)** approach at first glance but the vector database population requires more ~24 hours with a sample of **10%** and **10** threads working in paralel
 *   **AI/ML**: 
     
-    *   Google Gemini / DeepSeek / OpenAI (LLMs)
+    *   Google Gemini / DeepSeek / OpenAI / Ollama (LLMs)
     *   SmartComponents.LocalEmbeddings (Local embedding generation)
     * Python (Embedding Server microservice)
     
@@ -46,7 +46,11 @@ DEEPSEEK_API_KEY=your_deepseek_key
 OPENAI_API_KEY=your_openai_key
 
 # Configuration
-LLM_PROVIDER=GeminiService  # Options: GeminiService, DeepSeekService, OpenIAService
+LLM_PROVIDER=GeminiService  # Options: GeminiService, DeepSeekService, OpenIAService, OllamaService
+
+# Ollama Configuration (if using OllamaService)
+OLLAMA_API_URL=http://localhost:11434/api/chat
+OLLAMA_MODEL=llama3
 ```
 
 ### 2. Run with Docker (Recommended)

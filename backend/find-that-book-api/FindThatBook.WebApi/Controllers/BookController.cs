@@ -3,6 +3,8 @@
 using FindThatBook.Adapters;
 using FindThatBook.Models;
 using FindThatBook.Services;
+using System.IO.Compression;
+using System.Text.Json;
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,17 +21,20 @@ public class BookController : ControllerBase
     private readonly IOpenLibraryService _openLibraryService;
     private readonly IAiSearchOrchestrator _aiSearchOrchestrator;
     private readonly IEmbeddingsService _embeddingsService;
+    private readonly IMarkovChainService _markovChainService;
 
     public BookController(ILogger<BookController> logger,
         IOpenLibraryService openLibraryService,
         IAiSearchOrchestrator aiSearchOrchestrator,
-        IEmbeddingsService embeddingsService
+        IEmbeddingsService embeddingsService,
+        IMarkovChainService markovChainService
         )
     {
         _logger = logger;
         _openLibraryService = openLibraryService;
         _aiSearchOrchestrator = aiSearchOrchestrator;
         _embeddingsService = embeddingsService;
+        _markovChainService = markovChainService;
     }
 
 
@@ -97,6 +102,24 @@ public class BookController : ControllerBase
         _logger.LogInformation($"No-IA search found {results.Count} results");
 
         return Ok(results);
+    }
+
+    /// <summary>
+    /// Predict the next word using Markov chains
+    /// </summary>
+    /// <param name="word">The word to predict from</param>
+    /// <returns>The predicted next word</returns>
+    [HttpGet("prediction")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<ActionResult<List<string>>> GetNextWord([FromQuery] string word)
+    {
+        var nextWords = await _markovChainService.GetNextWordAsync(word);
+        if (nextWords == null || !nextWords.Any())
+        {
+            return NoContent();
+        }
+        return Ok(nextWords);
     }
 
 

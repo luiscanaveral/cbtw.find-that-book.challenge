@@ -41,7 +41,65 @@ tasks:
           -d '{"texts":["Hello world","Embeddings are cool"]}'
   local-up:
     cmds:
+      - docker compose down
+      - docker compose down -v
       - docker compose up -d
+      - sleep 10s
+      #- curl -X DELETE "http://localhost:9200/books_authors_autocomplete_0.0.0"
+      - | 
+        curl -X PUT "http://localhost:9200/books_authors_autocomplete_0.0.0" \
+          -H "Content-Type: application/json" \
+          -d '
+          {
+            "settings": {
+              "number_of_shards": 1,
+              "number_of_replicas": 0,
+              "analysis": {
+                "analyzer": {
+                  "autocomplete_index": {
+                    "tokenizer": "standard",
+                    "filter": [
+                      "lowercase",
+                      "asciifolding",
+                      "autocomplete_filter"
+                    ]
+                  },
+                  "autocomplete_search": {
+                    "tokenizer": "standard",
+                    "filter": [
+                      "lowercase",
+                      "asciifolding"
+                    ]
+                  }
+                },
+                "filter": {
+                  "autocomplete_filter": {
+                    "type": "edge_ngram",
+                    "min_gram": 2,
+                    "max_gram": 20
+                  }
+                }
+              }
+            },
+            "mappings": {
+              "properties": {
+                "title": {
+                  "type": "text",
+                  "analyzer": "autocomplete_index",
+                  "search_analyzer": "autocomplete_search"
+                },
+                "author": {
+                  "type": "text",
+                  "analyzer": "autocomplete_index",
+                  "search_analyzer": "autocomplete_search"
+                },
+                "type": {
+                  "type": "keyword"
+                }
+              }
+            }
+          }
+          '
       - |
         curl -X PUT http://localhost:6333/collections/openlibrary \
           -H "Content-Type: application/json" \

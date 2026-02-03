@@ -21,6 +21,7 @@ namespace FindThatBook.Tests.Controllers
         private readonly Mock<IOpenLibraryService> _mockOpenLibraryService;
         private readonly Mock<IAiSearchOrchestrator> _mockIAiSearchOrchestrator;
         private readonly Mock<IEmbeddingsService> _mockIEmbeddingsService;
+        private readonly Mock<IMarkovChainService> _mockIMarkovChainService;
         private readonly BookController _controller;
 
         public BookControllerTests()
@@ -30,12 +31,15 @@ namespace FindThatBook.Tests.Controllers
 
             _mockIAiSearchOrchestrator = new Mock<IAiSearchOrchestrator>();
             _mockIEmbeddingsService = new Mock<IEmbeddingsService>();
+            _mockIMarkovChainService = new Mock<IMarkovChainService>();
+
 
             _controller = new BookController(
                 _mockLogger.Object,
                 _mockOpenLibraryService.Object,
                 _mockIAiSearchOrchestrator.Object,
-                _mockIEmbeddingsService.Object
+                _mockIEmbeddingsService.Object,
+                _mockIMarkovChainService.Object
             );
         }
 
